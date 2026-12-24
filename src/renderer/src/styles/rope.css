@@ -1,0 +1,215 @@
+html[data-view='rope'],
+html[data-view='rope'] body,
+html[data-view='rope'] #root {
+  background: transparent !important;
+  overflow: visible;
+}
+
+.rope-root {
+  position: fixed;
+  inset: 0;
+  width: 320px;
+  height: 420px;
+  background: transparent;
+  touch-action: none;
+}
+
+.rope-svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.rope-line {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.rope-glow {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.rope-anchor-dot {
+  fill: #e9d5ff;
+  opacity: 0.85;
+}
+
+.rope-pendant {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  will-change: transform;
+}
+
+.mode-drag .rope-pendant {
+  cursor: grabbing;
+}
+
+.pendant-halo {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.55) 0%, rgba(103, 232, 249, 0.18) 45%, transparent 72%);
+  filter: blur(6px);
+  opacity: 0.75;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  animation: pendant-pulse 3.6s ease-in-out infinite;
+}
+
+.mode-hover .pendant-halo,
+.mode-drag .pendant-halo {
+  opacity: 1;
+  transform: scale(1.18);
+}
+
+.mode-drag .pendant-halo {
+  animation: none;
+}
+
+@keyframes pendant-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+}
+
+.pendant-orb {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #4c1d95 0%, #1e1035 42%, #07040f 78%);
+  border: 1px solid rgba(196, 181, 253, 0.65);
+  box-shadow:
+    0 0 0 3px rgba(139, 92, 246, 0.14),
+    0 6px 18px rgba(0, 0, 0, 0.65),
+    inset 0 -6px 12px rgba(103, 232, 249, 0.16);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.mode-hover .pendant-orb,
+.mode-drag .pendant-orb {
+  box-shadow:
+    0 0 0 4px rgba(139, 92, 246, 0.26),
+    0 0 26px rgba(139, 92, 246, 0.65),
+    0 6px 18px rgba(0, 0, 0, 0.65),
+    inset 0 -6px 14px rgba(103, 232, 249, 0.28);
+  transform: scale(1.06);
+}
+
+.mode-drag .pendant-orb {
+  transform: scale(1.1);
+}
+
+.orb-inner {
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #0a0618 40%, #000 100%);
+  box-shadow: inset 0 0 8px rgba(139, 92, 246, 0.6);
+}
+
+.orb-spark {
+  position: absolute;
+  top: 12px;
+  left: 15px;
+  width: 9px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(233, 213, 255, 0.75);
+  filter: blur(1.5px);
+  transform: rotate(-32deg);
+}
+
+.pendant-ring {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: rotate(0deg);
+}
+
+.pendant-ring-track {
+  fill: none;
+  stroke: rgba(196, 181, 253, 0.16);
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.mode-drag .pendant-ring-track {
+  opacity: 1;
+}
+
+.pendant-ring-progress {
+  fill: none;
+  stroke: #d8b4fe;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgba(192, 132, 252, 0.9));
+  transition: opacity 0.12s ease;
+}
+
+.rope-hint {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.rope-hint span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: rgba(233, 220, 255, 0.85);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(16, 12, 36, 0.72);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.mode-hover .hint-hover {
+  opacity: 1;
+}
+
+.mode-drag .hint-drag {
+  opacity: 1;
+}
+
+.mode-drag .hint-hover,
+.mode-releasing .hint-hover,
+.mode-releasing .hint-drag,
+.mode-summoned .hint-hover,
+.mode-summoned .hint-drag {
+  opacity: 0;
+}
+
+.mode-summoned .rope-pendant {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}

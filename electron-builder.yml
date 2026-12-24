@@ -1,0 +1,46 @@
+appId: com.desktopblackhole.app
+productName: DesktopBlackHole
+copyright: Copyright © 2026 Desktop Black Hole
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**
+  - package.json
+asarUnpack:
+  - '**/node_modules/better-sqlite3/**'
+extraResources:
+  - from: build/icon.png
+    to: icon.png
+npmRebuild: false
+mac:
+  category: public.app-category.productivity
+  icon: build/icon.png
+  identity: null
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 桌面黑洞
+  installerLanguages:
+    - zh_CN
+    - en_US
